@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-cd /var/www/html
+cd /app
 
 if [ ! -f vendor/autoload_runtime.php ]; then
     echo "[entrypoint] FATAL: vendor/ missing in image"
@@ -9,7 +9,7 @@ if [ ! -f vendor/autoload_runtime.php ]; then
 fi
 
 mkdir -p public var/cache var/log uploads
-chown -R www-data:www-data uploads var public 2>/dev/null || true
+chown -R apache:apache uploads var public 2>/dev/null || true
 chmod -R 0775 uploads var 2>/dev/null || true
 
 # Vérifie que le bundle source est bien bind-mounté
@@ -28,7 +28,7 @@ echo "[entrypoint] composer dump-autoload (PSR-4 dynamique)"
 composer dump-autoload --no-scripts --optimize 2>&1 | tail -3 || true
 
 echo "[entrypoint] assets:install"
-su www-data -s /bin/bash -c "php bin/console assets:install public" 2>&1 | tail -3 || true
+php bin/console assets:install public 2>&1 | tail -3 || true
 
 # Recopie les assets du bundle depuis vendor/ (qui est bind-monté sur le bundle source)
 # pour s'assurer qu'ils reflètent bien les dernières modifs.
@@ -42,13 +42,13 @@ cp -rf vendor/bnine/filesbundle/Resources/public/js/* public/bundles/bninefiles/
 cp -rf vendor/bnine/filesbundle/Resources/public/lib/css/* public/bundles/bninefiles/lib/css/
 cp -rf vendor/bnine/filesbundle/Resources/public/lib/js/* public/bundles/bninefiles/lib/js/
 cp -rf vendor/bnine/filesbundle/Resources/public/lib/webfonts/* public/bundles/bninefiles/lib/webfonts/
-chown www-data:www-data public/bundles -R 2>/dev/null || true
+chown apache:apache public/bundles -R 2>/dev/null || true
 
 echo "[entrypoint] cache:clear"
-su www-data -s /bin/bash -c "php bin/console cache:clear --no-warmup" 2>&1 | tail -3 || true
+php bin/console cache:clear --no-warmup 2>&1 | tail -3 || true
 
 echo "[entrypoint] seed initial images"
 bash /usr/local/bin/seed.sh
 
 echo "[entrypoint] Starting Apache..."
-exec apache2-foreground
+exec /etc/apache2/apache2.sh

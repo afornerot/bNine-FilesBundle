@@ -3,7 +3,7 @@
 #  - PURGE les dossiers uploads/sample/1/ et uploads/avatar/0/ pour eviter
 #    les residus d'essais precedents (fichiers uploadés via l'UI, dossiers
 #    parasites comme 'sqdfqsdf', etc.)
-#  - copie les wallpapers du dossier bind-monte /var/www/html/wallpaper
+#  - copie les wallpapers du dossier bind-monte /app/wallpaper
 #    dans uploads/sample/1/ et uploads/avatar/0/
 #  - genere les thumbnails 300xN via PHP/GD pour chaque image
 #
@@ -11,8 +11,8 @@
 # Si vous voulez conserver vos uploads manuels, commentez la section PURGE.
 set -e
 
-UPLOADS="/var/www/html/uploads"
-WALLPAPER="/var/www/html/wallpaper"
+UPLOADS="/app/uploads"
+WALLPAPER="/app/wallpaper"
 THUMBS_MIN_SIZE=300
 
 mkdir -p "$UPLOADS/sample/1" "$UPLOADS/avatar/0"
@@ -48,7 +48,7 @@ if [ -d "$WALLPAPER" ]; then
         [ $idx -ge 4 ] && break
     done
 else
-    echo "[seed] /var/www/html/wallpaper absent : aucun fichier source"
+    echo "[seed] /app/wallpaper absent : aucun fichier source"
 fi
 
 # ---------- 1b. fichiers dedies a la demo CachePolicy ----------
@@ -103,5 +103,5 @@ for domain_dir in "$UPLOADS/sample/1" "$UPLOADS/avatar/0"; do
 done
 
 # ---------- 3. permissions ----------
-chown -R www-data:www-data "$UPLOADS"
+chown -R apache:apache "$UPLOADS"
 echo "[seed] done"

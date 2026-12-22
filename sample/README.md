@@ -19,7 +19,7 @@ L'image Docker est organisée en **2 stages** avec cache séparé :
 
 | Stage | Contenu | Quand rebuild |
 |-------|---------|---------------|
-| `base` | PHP 8.2 + Apache + libs système | Rarement (changement PHP version, nouvelles extensions) |
+| `base` | PHP 8.5 + Apache (nineapache:8.5) + libs système | Rarement (changement PHP version, nouvelles extensions) |
 | `vendor` | Composer install de Symfony 7.1 + bundle | Quand `composer.json` change |
 | `app` | Code source + assemble | Premier build, ou changement de structure |
 

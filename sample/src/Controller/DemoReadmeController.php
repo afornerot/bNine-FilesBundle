@@ -19,7 +19,7 @@ class DemoReadmeController extends AbstractController
     public function readme(): Response
     {
         // Le README.md du bundle est bind-monte sur vendor/bnine/filesbundle/README.md
-        // via le docker-compose.yml du sample (path: ../:/var/www/html/vendor/bnine/filesbundle:ro).
+        // via le docker-compose.yml du sample (path: ../:/app/vendor/bnine/filesbundle:ro).
         $readmePath = $this->getParameter('kernel.project_dir').'/vendor/bnine/filesbundle/README.md';
 
         if (!file_exists($readmePath)) {
